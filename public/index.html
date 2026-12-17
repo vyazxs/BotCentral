@@ -17,15 +17,25 @@
     <div class="stars" aria-hidden="true"></div>
 
     <section class="intro" id="intro" aria-label="BotCentral introduction">
-      <video id="intro-video" autoplay muted playsinline preload="auto">
-        <source src="https://files.catbox.moe/ve2whh.mov" type="video/quicktime">
-      </video>
+      <div class="intro-backdrop" aria-hidden="true">
+        <img src="https://imglink.cc/cdn/4Fm3Z1bLOo.jpeg" alt="">
+      </div>
       <div class="intro-shade"></div>
       <div class="intro-caption">
-        <span class="brand-mark">B</span>
-        <p>Find your next favorite bot.</p>
-        <button class="intro-skip" id="skip-intro" type="button">Skip intro <span aria-hidden="true">→</span></button>
+        <span class="intro-overline"><span></span> BOTCENTRAL PRESENTS</span>
+        <h1 class="intro-title">Welcome <span>in.</span></h1>
+        <p class="intro-subtitle">Your community starts here</p>
+        <span class="intro-flare" aria-hidden="true"></span>
       </div>
+      <div class="intro-controls">
+        <button class="intro-control" id="toggle-intro-sound" type="button" aria-label="Play intro music" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z" fill="currentColor"/><path d="M16 9a5 5 0 0 1 0 6m2-8a8 8 0 0 1 0 10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></svg>
+          <span id="intro-sound-label">Play sound</span>
+        </button>
+        <button class="intro-control intro-skip" id="skip-intro" type="button">Skip intro <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="intro-progress" aria-hidden="true"><span></span></div>
+      <audio id="intro-audio" src="https://files.catbox.moe/h0fq7p.mp3" preload="auto"></audio>
     </section>
 
     <main class="landing-shell" id="landing" hidden>
@@ -47,7 +57,7 @@
             <div class="orbit orbit-a"></div>
             <div class="orbit orbit-b"></div>
             <div class="logo-glow"></div>
-            <img class="discord-logo" src="https://files.catbox.moe/9ep7bx.png" alt="">
+            <img class="discord-logo" src="https://imglink.cc/cdn/wqz-VPUyKw.png" alt="BotCentral logo">
             <span class="orbit-spark spark-a"></span>
             <span class="orbit-spark spark-b"></span>
           </div>

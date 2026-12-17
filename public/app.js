@@ -1,38 +1,72 @@
 const intro = document.querySelector("#intro");
 const landing = document.querySelector("#landing");
-const introVideo = document.querySelector("#intro-video");
+const introAudio = document.querySelector("#intro-audio");
 const skipIntro = document.querySelector("#skip-intro");
+const soundButton = document.querySelector("#toggle-intro-sound");
+const soundLabel = document.querySelector("#intro-sound-label");
 const ownerToggle = document.querySelector("#toggle-owner");
 const ownerForm = document.querySelector("#owner-panel");
 const ownerCode = document.querySelector("#owner-code");
 const ownerError = document.querySelector("#owner-error");
 const passwordToggle = document.querySelector("#toggle-password");
 const authMessage = document.querySelector("#auth-message");
+const INTRO_DURATION_MS = 8000;
+let introTimer;
+let introFinished = false;
 
 function revealLanding() {
-  if (landing.hidden) {
-    landing.hidden = false;
-    intro.classList.add("is-leaving");
-    window.setTimeout(() => intro.remove(), 850);
-    try {
-      sessionStorage.setItem("botcentral-intro-seen", "1");
-    } catch {}
+  if (introFinished || !landing.hidden) return;
+  introFinished = true;
+  window.clearTimeout(introTimer);
+  introAudio.pause();
+  introAudio.currentTime = 0;
+  landing.hidden = false;
+  intro.classList.add("is-leaving");
+  window.setTimeout(() => intro.remove(), 900);
+  try {
+    sessionStorage.setItem("botcentral-intro-seen", "1");
+  } catch {}
+}
+
+function setSoundState(isPlaying) {
+  soundButton.setAttribute("aria-pressed", String(isPlaying));
+  soundButton.setAttribute("aria-label", isPlaying ? "Mute intro music" : "Play intro music");
+  soundLabel.textContent = isPlaying ? "Sound on" : "Play sound";
+}
+
+async function playIntroMusic() {
+  try {
+    await introAudio.play();
+    setSoundState(true);
+  } catch (error) {
+    setSoundState(false);
+    if (error.name !== "NotAllowedError") {
+      soundLabel.textContent = "Music unavailable";
+      soundButton.disabled = true;
+    }
   }
 }
 
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+soundButton.addEventListener("click", () => {
+  if (introAudio.paused) playIntroMusic();
+  else {
+    introAudio.pause();
+    setSoundState(false);
+  }
+});
+introAudio.addEventListener("ended", () => setSoundState(false));
+
+let alreadySeen = false;
+try {
+  alreadySeen = sessionStorage.getItem("botcentral-intro-seen") === "1";
+} catch {}
+if (alreadySeen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   revealLanding();
 } else {
-  let alreadySeen = false;
-  try {
-    alreadySeen = sessionStorage.getItem("botcentral-intro-seen") === "1";
-  } catch {}
-  if (alreadySeen) revealLanding();
-  else {
-    introVideo.addEventListener("ended", revealLanding, { once: true });
-    introVideo.addEventListener("error", revealLanding, { once: true });
-    introVideo.play().catch(revealLanding);
-  }
+  window.setTimeout(() => intro.classList.add("is-idle"), 1600);
+  introTimer = window.setTimeout(revealLanding, INTRO_DURATION_MS);
+  introAudio.volume = 0.38;
+  playIntroMusic();
 }
 skipIntro.addEventListener("click", revealLanding);
 

@@ -151,7 +151,14 @@ test("static pages include the mobile landing and protected dashboard shell", as
       fetch(`${baseUrl}/admin.css`),
     ]);
     assert.equal(landing.status, 200);
-    assert.match(await landing.text(), /Sign in with Discord/);
+    const landingHtml = await landing.text();
+    assert.match(landingHtml, /Sign in with Discord/);
+    assert.match(landingHtml, /Welcome/);
+    assert.match(landingHtml, /https:\/\/imglink\.cc\/cdn\/4Fm3Z1bLOo\.jpeg/);
+    assert.match(landingHtml, /https:\/\/imglink\.cc\/cdn\/wqz-VPUyKw\.png/);
+    assert.match(landingHtml, /https:\/\/files\.catbox\.moe\/h0fq7p\.mp3/);
+    assert.match(landing.headers.get("content-security-policy"), /img-src[^;]*https:\/\/imglink\.cc/);
+    assert.match(landing.headers.get("content-security-policy"), /media-src[^;]*https:\/\/files\.catbox\.moe/);
     assert.equal(deniedDashboard.status, 302);
     assert.equal(deniedDashboard.headers.get("location"), "/");
     assert.equal(dashboardStyles.status, 200);

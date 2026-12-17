@@ -318,7 +318,7 @@ function createServer({ env = process.env, fetchImpl = fetch } = {}) {
           "Cache-Control": "no-cache",
           "X-Content-Type-Options": "nosniff",
           "Content-Security-Policy":
-            "default-src 'self'; img-src 'self' https://files.catbox.moe https://cdn.discordapp.com; media-src 'self' https://files.catbox.moe; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'",
+            "default-src 'self'; img-src 'self' https://imglink.cc https://files.catbox.moe https://cdn.discordapp.com; media-src 'self' https://files.catbox.moe; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'",
           "Referrer-Policy": "strict-origin-when-cross-origin",
           "X-Frame-Options": "DENY",
           "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
