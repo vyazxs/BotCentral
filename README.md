@@ -17,7 +17,7 @@ The local `.env` file is ignored by Git. Never commit it or share its contents. 
 
 ## Deploy on Render
 
-The `render.yaml` Blueprint configures a Node web service with `npm ci`, `npm start`, and a `/` health check. Commit and push the app files and `render.yaml` to the connected GitHub branch before deploying; Render cannot build files that exist only in the local workspace. The Blueprint asks for `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `OWNER_LOGIN_CODE` as private values. The redirect URL is set to `https://botcentral-6vfp.onrender.com/auth/discord/callback`; register that exact URL in the Discord Developer Portal. If you connect this Blueprint to an existing Render service, review the proposed service name and settings before applying it.
+The `render.yaml` Blueprint configures a Node web service with `npm ci`, `npm start`, and a `/` health check. Commit and push the app files and `render.yaml` to the connected GitHub branch before deploying; Render cannot build files that exist only in the local workspace. The Blueprint asks for `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `OWNER_LOGIN_CODE` as private values. On Render, the callback is derived from `RENDER_EXTERNAL_URL`; for this service it is `https://botcentral-6vfp.onrender.com/auth/discord/callback`. Register that exact URL in the Discord Developer Portal. If you connect this Blueprint to an existing Render service, review the proposed service name and settings before applying it.
 
 ## Environment variables
 
@@ -25,12 +25,12 @@ The `render.yaml` Blueprint configures a Node web service with `npm ci`, `npm st
 | --- | --- | --- |
 | `DISCORD_CLIENT_ID` | For Discord sign-in | OAuth2 application client ID from the Discord Developer Portal. |
 | `DISCORD_CLIENT_SECRET` | For Discord sign-in | OAuth2 application client secret. Keep it private. |
-| `DISCORD_REDIRECT_URI` | Recommended | Exact callback URL registered in Discord, for example `https://your-domain.example/auth/discord/callback`. Defaults to the local callback URL. |
+| `DISCORD_REDIRECT_URI` | Optional | Local/custom-host override. On Render the callback is derived from `RENDER_EXTERNAL_URL`, so this service uses `https://botcentral-6vfp.onrender.com/auth/discord/callback`. |
 | `OWNER_LOGIN_CODE` | For owner sign-in | Private owner access code. Set it in Render's private environment settings; never put it in frontend files or commit it. |
 | `NODE_ENV` | No | Set to `production` on deployment to enable the session cookie's `Secure` flag. |
 | `PORT` | No | HTTP port; defaults to `3000`. |
 
-For Discord OAuth, add the exact value of `DISCORD_REDIRECT_URI` to the application's OAuth2 redirect URLs. The app requests the `identify` scope only. OAuth state is single-use, authorization uses PKCE, and the exchanged Discord token is not stored in the browser or session.
+For Discord OAuth, add the exact callback URL to the application's OAuth2 redirect URLs. The app requests the `identify` scope only. OAuth state is single-use, authorization uses PKCE, and the exchanged Discord token is not stored in the browser or session.
 
 ## Authentication and dashboard scope
 

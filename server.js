@@ -12,6 +12,8 @@ const OWNER_WINDOW_MS = 15 * 60 * 1000;
 const OWNER_MAX_ATTEMPTS = 5;
 const COOKIE_NAME = "botcentral_session";
 const OAUTH_COOKIE_NAME = "botcentral_oauth_state";
+const DEFAULT_PRODUCTION_REDIRECT_URI =
+  "https://botcentral-6vfp.onrender.com/auth/discord/callback";
 const DASHBOARD_SECTIONS = [
   "Overview",
   "Bot Applications",
@@ -56,7 +58,16 @@ function createServer({ env = process.env, fetchImpl = fetch } = {}) {
   const sessions = new Map();
   const oauthStates = new Map();
   const ownerAttempts = new Map();
-  const isProduction = env.NODE_ENV === "production";
+  const isRender = Boolean(env.RENDER_EXTERNAL_URL);
+  const isProduction = env.NODE_ENV === "production" || isRender;
+
+  function getDiscordRedirectUri() {
+    if (isRender) {
+      return new URL("/auth/discord/callback", env.RENDER_EXTERNAL_URL).toString();
+    }
+    if (isProduction) return env.DISCORD_REDIRECT_URI || DEFAULT_PRODUCTION_REDIRECT_URI;
+    return env.DISCORD_REDIRECT_URI || "http://localhost:3000/auth/discord/callback";
+  }
 
   function appendCookie(response, cookie) {
     const current = response.getHeader("Set-Cookie");
@@ -185,7 +196,7 @@ function createServer({ env = process.env, fetchImpl = fetch } = {}) {
       const authorizeUrl = new URL("https://discord.com/oauth2/authorize");
       authorizeUrl.search = new URLSearchParams({
         client_id: env.DISCORD_CLIENT_ID,
-        redirect_uri: env.DISCORD_REDIRECT_URI || "http://localhost:3000/auth/discord/callback",
+        redirect_uri: getDiscordRedirectUri(),
         response_type: "code",
         scope: "identify",
         state,
@@ -222,7 +233,7 @@ function createServer({ env = process.env, fetchImpl = fetch } = {}) {
             client_secret: env.DISCORD_CLIENT_SECRET,
             grant_type: "authorization_code",
             code,
-            redirect_uri: env.DISCORD_REDIRECT_URI || "http://localhost:3000/auth/discord/callback",
+            redirect_uri: getDiscordRedirectUri(),
             code_verifier: pending.verifier,
           }),
         });

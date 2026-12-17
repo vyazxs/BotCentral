@@ -82,6 +82,25 @@ test("Discord OAuth uses state and PKCE, then creates a Discord user session", a
   });
 });
 
+test("Render OAuth callback ignores a stale localhost redirect setting", async () => {
+  const env = {
+    NODE_ENV: "production",
+    RENDER_EXTERNAL_URL: "https://botcentral-6vfp.onrender.com",
+    DISCORD_CLIENT_ID: "test-client",
+    DISCORD_CLIENT_SECRET: "test-secret",
+    DISCORD_REDIRECT_URI: "http://localhost:3000/auth/discord/callback",
+  };
+  await withServer({ env }, async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/auth/discord`, { redirect: "manual" });
+    const authorize = new URL(response.headers.get("location"));
+    assert.equal(
+      authorize.searchParams.get("redirect_uri"),
+      "https://botcentral-6vfp.onrender.com/auth/discord/callback",
+    );
+    assert.match(response.headers.get("set-cookie"), /; Secure/);
+  });
+});
+
 test("owner dashboard API requires an owner session and logout clears it", async () => {
   await withServer({ env: { OWNER_LOGIN_CODE: "private-test-code" } }, async (baseUrl) => {
     const denied = await fetch(`${baseUrl}/api/owner/dashboard`);

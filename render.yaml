@@ -9,8 +9,6 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DISCORD_REDIRECT_URI
-        value: https://botcentral-6vfp.onrender.com/auth/discord/callback
       - key: DISCORD_CLIENT_ID
         sync: false
       - key: DISCORD_CLIENT_SECRET
