@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a11">
+    <title>Admin Dashboard — BotCentral</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/admin.css">
+  </head>
+  <body class="admin-page">
+    <div class="admin-layout" id="admin-app" hidden>
+      <aside class="sidebar">
+        <a class="admin-brand" href="/"><span class="wordmark-icon">B</span><span>botcentral<small>ADMIN CONSOLE</small></span></a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="admin-nav" id="admin-nav" aria-label="Admin sections"></nav>
+        <div class="sidebar-bottom">
+          <div class="secure-status"><span class="status-dot"></span><span>Owner session secure<small>Private access</small></span></div>
+          <button class="logout-button" id="logout" type="button">Sign out <span aria-hidden="true">↗</span></button>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-topbar"><div><span class="admin-breadcrumb">BOTCENTRAL <span>/</span> ADMIN</span><h1 id="page-title">Overview</h1></div><div class="admin-avatar" aria-label="Owner account">O</div></header>
+        <section class="admin-content" id="admin-content" aria-live="polite"></section>
+        <footer class="admin-footer"><span>BotCentral Admin</span><span>OWNER ACCESS <i></i></span></footer>
+      </main>
+    </div>
+    <div class="admin-loading" id="admin-loading">Verifying owner access<span></span></div>
+    <script src="/admin.js" defer></script>
+  </body>
+</html>

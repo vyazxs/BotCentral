@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08090d">
+    <meta name="description" content="Discover and share the best Discord bots on BotCentral.">
+    <title>BotCentral — Your next favorite bot starts here</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="landing-page">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+
+    <section class="intro" id="intro" aria-label="BotCentral introduction">
+      <video id="intro-video" autoplay muted playsinline preload="auto">
+        <source src="https://files.catbox.moe/ve2whh.mov" type="video/quicktime">
+      </video>
+      <div class="intro-shade"></div>
+      <div class="intro-caption">
+        <span class="brand-mark">B</span>
+        <p>Find your next favorite bot.</p>
+        <button class="intro-skip" id="skip-intro" type="button">Skip intro <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <main class="landing-shell" id="landing" hidden>
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="BotCentral home"><span class="wordmark-icon">B</span> botcentral</a>
+        <span class="topbar-note"><span class="status-dot"></span> The home of Discord bots</span>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A better place to discover</div>
+          <h1 id="hero-title">Make your server<br>feel <span>more you.</span></h1>
+          <p class="hero-description">Find the bots that make your community come alive. Explore, connect, and build something great together.</p>
+          <div class="hero-proof"><div class="proof-orb"><span>✦</span></div><span>Made for communities that do more</span></div>
+        </div>
+
+        <div class="login-column">
+          <div class="discord-orbit" aria-hidden="true">
+            <div class="orbit orbit-a"></div>
+            <div class="orbit orbit-b"></div>
+            <div class="logo-glow"></div>
+            <img class="discord-logo" src="https://files.catbox.moe/9ep7bx.png" alt="">
+            <span class="orbit-spark spark-a"></span>
+            <span class="orbit-spark spark-b"></span>
+          </div>
+
+          <section class="login-card" aria-labelledby="login-title">
+            <div class="card-heading">
+              <span class="card-kicker">WELCOME TO BOTCENTRAL</span>
+              <h2 id="login-title">Your next chapter<br>starts here.</h2>
+              <p>Sign in to find your people.</p>
+            </div>
+
+            <a class="discord-button" href="/auth/discord">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.2a18.2 18.2 0 0 0-4.5-1.4l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.2 18.2 0 0 0-4.5 1.4C1.5 9.4.7 13.5 1.1 17.5a18.3 18.3 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4c3.7 1.7 7.7 1.7 11.3 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.3 18.3 0 0 0 5.5-2.8c.5-4.7-.8-8.8-3.3-12.3ZM8.7 15.3c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Zm6.6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Z"/></svg>
+              <span>Sign in with Discord</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="auth-message" id="auth-message" role="status" aria-live="polite"></div>
+
+            <button class="more-options" id="toggle-owner" type="button" aria-expanded="false" aria-controls="owner-panel">
+              <span class="more-label">View more options</span><span class="more-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <form class="owner-panel" id="owner-panel" aria-hidden="true" inert>
+              <label for="owner-code">Owner access code</label>
+              <div class="password-field">
+                <input id="owner-code" name="code" type="password" autocomplete="current-password" maxlength="256" required>
+                <button class="password-toggle" id="toggle-password" type="button" aria-label="Show access code" aria-pressed="false">Show</button>
+              </div>
+              <button class="owner-submit" type="submit">Access Owner Panel <span aria-hidden="true">→</span></button>
+              <p class="owner-error" id="owner-error" role="alert" aria-live="polite"></p>
+            </form>
+
+            <div class="card-footer"><span class="footer-lock" aria-hidden="true">⌑</span> Secure sign-in, powered by Discord</div>
+          </section>
+          <div class="login-caption"><span class="caption-dot"></span> YOUR COMMUNITY, ONE CLICK AWAY</div>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>© 2026 BotCentral</span><span class="footer-separator">·</span><span>Made for the places you call home</span></footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
